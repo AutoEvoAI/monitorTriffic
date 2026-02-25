@@ -1,0 +1,13 @@
+[Unit]
+Description=IP Monitor and Tracking Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /workspace/project/ip_monitor_service.py
+Restart=on-failure
+RestartSec=30s
+
+[Install]
+WantedBy=multi-user.target
